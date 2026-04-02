@@ -1,0 +1,7 @@
+output/
+mp3/
+logs/*.log
+logs/title-requests/*.request.txt
+logs/title-requests/*.title.txt
+logs/title-r
+*.iso

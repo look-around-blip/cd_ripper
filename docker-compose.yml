@@ -1,0 +1,24 @@
+services:
+  cd-ripper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cd-ripper
+    restart: unless-stopped
+    environment:
+      CD_DEVICE: /dev/cdrom
+      OUTPUT_DIR: /output
+      MP3_DIR: /mp3
+      LOG_DIR: /logs
+      LOG_FILE_NAME: ripper.log
+      POLL_INTERVAL: "10"
+      EJECT_AFTER_RIP: "true"
+      CREATE_MP3: "true"
+      MP3_BITRATE: 320k
+    devices:
+      - /dev/sr0:/dev/cdrom
+      - /dev/sr0:/dev/sr0
+    volumes:
+      - ./output:/output
+      - ./mp3:/mp3
+      - ./logs:/logs
